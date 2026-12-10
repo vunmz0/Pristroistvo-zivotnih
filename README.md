@@ -109,7 +109,7 @@ pet-adoption/
    ```properties
    spring.datasource.url=jdbc:mysql://localhost:3306/pet_adoption_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Krasnoyarsk
    spring.datasource.username=root
-   spring.datasource.password=ВАШ_ПАРОЛЬ
+   spring.datasource.password=123456
    ```
 4. **Запустить приложение:**
    
@@ -124,7 +124,7 @@ pet-adoption/
 
 | Участник | Зона ответственности | GitHub |
 |----------|---------------------|--------|
-| Замахаев Илья | СТОЛБИК ПОМЕНЯТТЬКоординация команды, Backend | [Профиль](https://github.com/sauzeechka) |
-| Кипарисов Матвей | Серверная часть, БД, Tester | [Профиль](https://github.com/Mot-afk) |
-| Куншина Елена | Frontend, Backend | [Профиль](https://github.com/vunmz0) |
-| Саломова Махдия | Frontend, Дизайн, Figma | [Профиль](https://github.com/bleeba) |
+| Замахаев Илья | Координация, дизайн в Figma, интеграция с сервером | [Профиль](https://github.com/sauzeechka) |
+| Кипарисов Матвей | Backend, исправление ошибок | [Профиль](https://github.com/Mot-afk) |
+| Куншина Елена | База данных MySQL, тестирование | [Профиль](https://github.com/vunmz0) |
+| Саломова Махдия | Frontend, вёрстка страниц, разработка ИС | [Профиль](https://github.com/bleeba) |
