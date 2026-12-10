@@ -116,7 +116,7 @@ pet-adoption/
    ```bash
    ./mvnw spring-boot:run
    ```
-   *(Для Windows: `.\mvnw.cmd spring-boot:run`)*
+   
 5. **Открыть в браузере:**
    Перейдите по адресу `http://localhost:8080`.
 
