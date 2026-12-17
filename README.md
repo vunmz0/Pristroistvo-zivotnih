@@ -37,7 +37,7 @@
 
 Дизайн пользовательского интерфейса создан в Figma.
 
-**[Открыть макет в Figma]([https://www.figma.com/](https://www.figma.com/design/TYkPLjOHWLnaKl9JPLO7I4/%D0%9F%D1%80%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B9-%D0%96%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D1%85?m=auto&t=ldcxMWkxfXBI0DAU-6))**
+**[Открыть макет в Figma]([https://www.figma.com/design/TYkPLjOHWLnaKl9JPLO7I4/%D0%9F%D1%80%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B9-%D0%96%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D1%85?m=auto&t=ldcxMWkxfXBI0DAU-6])**
 
 Основные экраны:
 - Главная страница
