@@ -66,27 +66,13 @@
 
 ```text
 pet-adoption/
-├── pom.xml                                  # Конфигурация Maven и зависимости (Web, JPA, MySQL)
-├── schema.sql                               # SQL-скрипт создания БД и тестовых данных
-├── mvnw / mvnw.cmd                          # Встроенный сборщик Maven Wrapper
-├── .gitignore                               # Исключения для Git (папка сборки target/)
-├── README.md                                # Документация проекта
-└── src/
-    └── main/
-        ├── java/ru/sibsiu/pet_adoption/     # Backend (Java / Spring Boot)
-        │   ├── PetAdoptionApplication.java  # Точка входа и запуск сервера
-        │   ├── User.java                    # Сущность пользователя
-        │   ├── Pet.java                     # Сущность анкеты животного
-        │   ├── Favorite.java                # Сущность избранного
-        │   ├── Repositories.java            # JPA-репозитории для работы с MySQL
-        │   └── PetController.java           # REST-контроллер API
-        └── resources/
-            ├── application.properties       # Конфигурация порта (8080) и подключения к MySQL
-            └── static/                      # Frontend (HTML, CSS, JS)
-                ├── index.html               # Разметка всех страниц приложения
-                ├── style.css                # Стили и адаптивная вёрстка
-                ├── script.js                # Клиентская логика и фильтрация
-                └── uploads/                 # Каталог загружаемых фотографий питомцев
+├── src/
+│   └── main/
+│       ├── java/          # Backend-часть (модели, репозитории, REST-контроллеры)
+│       └── resources/     # Конфигурация приложения и Frontend (HTML, CSS, JS)
+├── pom.xml                # Конфигурация сборки и зависимости Maven
+└── README.md              # Описание проекта
+
 ```
 
 ## 7. Установка и запуск
@@ -124,7 +110,7 @@ pet-adoption/
 
 | Участник | Зона ответственности | GitHub |
 |----------|---------------------|--------|
-| Замахаев Илья | Координация, дизайн в Figma, интеграция с сервером | [Профиль](https://github.com/sauzeechka) |
-| Кипарисов Матвей | Backend, исправление ошибок | [Профиль](https://github.com/Mot-afk) |
-| Куншина Елена | База данных MySQL, тестирование | [Профиль](https://github.com/vunmz0) |
-| Саломова Махдия | Frontend, вёрстка страниц, разработка ИС | [Профиль](https://github.com/bleeba) |
+| Замахаев Илья | планирование, дизайн и прототип интерфейса в Figma, интеграция с серверной частью | [Профиль](https://github.com/sauzeechka) |
+| Кипарисов Матвей | вёрстка основных страниц, разработка ИС, устранение ошибок и недочётов | [Профиль](https://github.com/Mot-afk) |
+| Куншина Елена | проектирование, разработка и наполнение БД MySQL, функциональное тестирование | [Профиль](https://github.com/vunmz0) |
+| Саломова Махдия | разработка backend-части (регистрация, заявки, фильтры), устранение ошибок | [Профиль](https://github.com/bleeba) |
