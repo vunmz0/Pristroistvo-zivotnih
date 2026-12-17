@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пристрой животных — Информационная система</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="logo" onclick="showSection('catalog', document.getElementById('nav-catalog'))">
+        <div class="logo-circle">🐾</div>
+        <span>Пристрой животных</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по кличке или породе..." oninput="renderCatalog()">
+      </div>
+      <div id="userControls">
+        <button class="btn" onclick="showSection('auth')">Войти / Регистрация</button>
+      </div>
+    </div>
+    <nav>
+      <button class="active" id="nav-catalog" onclick="showSection('catalog', this)">Каталог</button>
+      <button id="nav-favorites" onclick="showSection('favorites', this)">Избранное (<span id="favCount">0</span>)</button>
+      <button id="nav-my" onclick="showSection('my', this)">Мои анкеты</button>
+      <button id="nav-admin" class="hidden" onclick="showSection('admin', this)">Панель администратора</button>
+      <button id="nav-about" onclick="showSection('about', this)">О проекте</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. КАТАЛОГ + БАННЕР -->
+  <section id="catalogSection">
+    <div class="hero">
+      <div>
+        <h1>Помогите хвостику найти любящую семью</h1>
+        <p>Информационная система для поиска и пристройства домашних животных в городах Кузбасса и России. Выберите питомца по параметрам или разместите собственную анкету.</p>
+        <button class="btn btn-primary" onclick="showSection('my', document.getElementById('nav-my'))">+ Разместить анкету</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>Город</label>
+        <select id="fCity" onchange="renderCatalog()">
+          <option value="">Все города</option>
+          <option value="Новокузнецк">Новокузнецк</option>
+          <option value="Кемерово">Кемерово</option>
+          <option value="Прокопьевск">Прокопьевск</option>
+          <option value="Междуреченск">Междуреченск</option>
+          <option value="Белово">Белово</option>
+          <option value="Москва">Москва</option>
+          <option value="Санкт-Петербург">Санкт-Петербург</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Вид животного</label>
+        <select id="fType" onchange="renderCatalog()">
+          <option value="">Все виды</option>
+          <option value="Кошка">Кошка</option>
+          <option value="Собака">Собака</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Пол</label>
+        <select id="fGender" onchange="renderCatalog()">
+          <option value="">Любой</option>
+          <option value="Женский">Женский</option>
+          <option value="Мужской">Мужской</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Возраст</label>
+        <select id="fAge" onchange="renderCatalog()">
+          <option value="">Любой</option>
+          <option value="до 1 года">До 1 года</option>
+          <option value="1-3 года">1–3 года</option>
+          <option value="старше 3 лет">Старше 3 лет</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Состояние здоровья</label>
+        <select id="fHealth" onchange="renderCatalog()">
+          <option value="">Любое</option>
+          <option value="Здоров">Здоров / Привит</option>
+          <option value="Требует ухода">Требует ухода</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="petsGrid"></div>
+  </section>
+
+  <!-- 2. ДЕТАЛЬНАЯ КАРТОЧКА -->
+  <section id="detailSection" class="hidden">
+    <button class="btn" style="margin-top: 20px;" onclick="showSection('catalog', document.getElementById('nav-catalog'))">← Назад в каталог</button>
+    <div class="detail-box" id="detailContent"></div>
+  </section>
+
+  <!-- 3. ИЗБРАННОЕ -->
+  <section id="favoritesSection" class="hidden">
+    <h1 style="margin: 24px 0;">Избранные питомцы</h1>
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+  <!-- 4. МОИ АНКЕТЫ + РАЗМЕЩЕНИЕ НОВОЙ АНКЕТЫ -->
+  <section id="mySection" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin: 24px 0 16px; flex-wrap:wrap; gap:12px;">
+      <h1>Мои анкеты</h1>
+      <button class="btn btn-primary" onclick="toggleAddForm()">+ Создать новую анкету</button>
+    </div>
+
+    <div id="addFormBox" class="auth-box hidden" style="max-width: 580px; margin: 0 auto 28px;">
+      <h2 style="margin-bottom: 16px;">Новая анкета питомца</h2>
+      <form onsubmit="addNewPet(event)">
+        <div class="form-group"><label>Кличка животного <span class="req">*</span></label><input type="text" id="pName" required placeholder="Например: Рыжик"></div>
+        <div class="form-group"><label>Вид <span class="req">*</span></label>
+          <select id="pType" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border);">
+            <option value="Кошка">Кошка</option>
+            <option value="Собака">Собака</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Пол <span class="req">*</span></label>
+          <select id="pGender" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border);">
+            <option value="Мужской">Мужской</option>
+            <option value="Женский">Женский</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Возрастная группа <span class="req">*</span></label>
+          <select id="pAgeGroup" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border);">
+            <option value="до 1 года">До 1 года</option>
+            <option value="1-3 года">1–3 года</option>
+            <option value="старше 3 лет">Старше 3 лет</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Точный возраст <span class="req">*</span></label><input type="text" id="pAgeText" required placeholder="Например: 8 месяцев"></div>
+        <div class="form-group"><label>Порода</label><input type="text" id="pBreed" value="Метис"></div>
+        <div class="form-group"><label>Город <span class="req">*</span></label>
+          <select id="pCity" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border);">
+            <option value="Новокузнецк">Новокузнецк</option>
+            <option value="Кемерово">Кемерово</option>
+            <option value="Прокопьевск">Прокопьевск</option>
+            <option value="Междуреченск">Междуреченск</option>
+            <option value="Белово">Белово</option>
+            <option value="Москва">Москва</option>
+            <option value="Санкт-Петербург">Санкт-Петербург</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Состояние здоровья <span class="req">*</span></label>
+          <select id="pHealth" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border);">
+            <option value="Здоров">Здоров / Привит</option>
+            <option value="Требует ухода">Требует ухода</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Описание характера и истории <span class="req">*</span></label><input type="text" id="pDesc" required placeholder="Ласковый, приучен к лотку..."></div>
+        <div class="form-group"><label>Фотография питомца</label><input type="file" id="pPhoto" accept="image/*"></div>
+        <div class="form-group"><label>Ваш телефон <span class="req">*</span></label><input type="text" id="pPhone" required placeholder="+7 (900) 000-00-00"></div>
+        <div class="form-group"><label>Соцсеть (https://vk.com..., @telegram или ссылка) <span class="req">*</span></label><input type="text" id="pSocial" required placeholder="https://vk.com или @username"></div>
+        <button type="submit" class="btn btn-primary btn-full">Опубликовать анкету</button>
+      </form>
+    </div>
+
+    <div class="grid" id="myPetsGrid"></div>
+  </section>
+
+  <!-- 5. ВХОД И РЕГИСТРАЦИЯ -->
+  <section id="authSection" class="hidden">
+    <div class="auth-box">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button>
+        <button class="tab-btn" id="tabReg" onclick="switchAuthTab('reg')">Регистрация</button>
+      </div>
+
+      <form id="loginForm" onsubmit="loginUser(event)">
+        <div class="form-group"><label>Электронная почта <span class="req">*</span></label><input type="email" id="logEmail" required placeholder="mail@example.com"></div>
+        <div class="form-group"><label>Пароль <span class="req">*</span></label><input type="password" id="logPass" required></div>
+        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+      </form>
+
+      <form id="regForm" class="hidden" onsubmit="registerUser(event)">
+        <div class="form-group"><label>Ваше имя <span class="req">*</span></label><input type="text" id="regName" required placeholder="Иван Иванов"></div>
+        <div class="form-group"><label>Электронная почта <span class="req">*</span></label><input type="email" id="regEmail" required placeholder="mail@example.com"></div>
+        <div class="form-group"><label>Пароль <span class="req">*</span></label><input type="password" id="regPass" required></div>
+        <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. ПАНЕЛЬ АДМИНИСТРАТОРА -->
+  <section id="adminSection" class="hidden">
+    <h1 style="margin: 24px 0 16px;">Панель администратора</h1>
+        <div class="specs" id="adminStats"></div>
+    <div class="detail-box">
+      <h3>Управление анкетами животных</h3>
+      <div id="adminPetsList" style="margin-top: 14px;"></div>
+    </div>
+  </section>
+
+  <section id="aboutSection" class="hidden">
+    <div class="detail-box">
+      <h2>О платформе</h2>
+      <p style="margin-top: 10px;">Веб-ресурс «Пристрой животных» разработан для помощи волонтёрам и жителям в поиске нового дома для питомцев. Выберите подходящего друга с помощью фильтров и свяжитесь с куратором напрямую.</p>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
